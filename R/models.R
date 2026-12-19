@@ -126,11 +126,17 @@ fit_lasso <- function(X, time, status, ...) fit_glmnet(X, time, status, alphas =
 stan_cache <- new.env()
 get_stan_model <- function(path = "stan/bayes_cox.rds") {
   if (is.null(stan_cache$m)) {
-    if (!file.exists(path)) {                    # first use: compile once (1-2 min) and save
+    suppressPackageStartupMessages(library(rstan))
+    if (file.exists(path)) {
+      stan_cache$m <- readRDS(path)
+    } else {                                     # first use: compile once (1-2 min) and save
       message("Compiling the Stan model (first use only, 1-2 minutes)...")
-      saveRDS(rstan::stan_model(sub("\\.rds$", ".stan", path)), path)
+      m <- rstan::stan_model(sub("\\.rds$", ".stan", path))
+      saveRDS(m, path)
+      # use the compiled object directly: reading the file back in the same
+      # session can fail with "Failed to initialize module pointer" (v1.1 fix)
+      stan_cache$m <- m
     }
-    stan_cache$m <- readRDS(path)
   }
   stan_cache$m
 }
