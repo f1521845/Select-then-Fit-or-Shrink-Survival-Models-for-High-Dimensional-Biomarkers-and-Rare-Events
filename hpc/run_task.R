@@ -30,6 +30,9 @@ if (cmd == "calibrate") {
   }))
   tasks$task <- seq_len(nrow(tasks))
   write.csv(tasks, "results/tasks.csv", row.names = FALSE)
+  # compile the Stan model once here, so the array tasks only read it and
+  # never compile it at the same time (v1.1 fix)
+  invisible(get_stan_model())
   message(nrow(d), " scenarios, ", nrow(tasks), " array tasks (use --array=1-", nrow(tasks), ")")
 }
 
@@ -53,6 +56,10 @@ if (cmd == "task") {
 }
 
 if (cmd == "status") {
+  if (!file.exists("results/design.csv"))
+    stop("results/design.csv not found. This script is for the cluster: run it from the ",
+         "project folder with 'Rscript hpc/run_task.R calibrate' first. For a local test, ",
+         "use 01_simulation.R instead.", call. = FALSE)
   d <- read.csv("results/design.csv")
   done <- table(as.integer(sub("^s(\\d+)_r.*", "\\1", list.files(out_dir, "^s\\d+_r\\d+\\.rds$"))))
   d$done <- as.integer(done[as.character(d$id)]); d$done[is.na(d$done)] <- 0
