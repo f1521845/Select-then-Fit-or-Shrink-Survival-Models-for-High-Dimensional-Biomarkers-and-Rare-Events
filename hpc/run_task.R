@@ -44,6 +44,7 @@ if (cmd == "task") {
     if (file.exists(f)) next
     models <- ALL_MODELS
     if (isTRUE(row$variants)) models <- c(models, PRIOR_VARIANTS)
+    if (row$block %in% K_SENS_BLOCKS) models <- c(models, K_SENS_MODELS)
     if (r > row$reps_bayes) models <- setdiff(models, BAYES_MODELS)
     message(sprintf("[%s] scenario %d rep %d (%d models)", format(Sys.time(), "%H:%M:%S"), sc$id, r, length(models)))
     res <- run_rep(sc, r, models = models, stan_args = stan_full, xgb_configs = 50)
