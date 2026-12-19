@@ -90,6 +90,7 @@ if (MODE != "collect") {
       if (file.exists(f)) next
       models <- ALL_MODELS
       if (isTRUE(row$variants)) models <- c(models, PRIOR_VARIANTS)
+      if (row$block %in% K_SENS_BLOCKS) models <- c(models, K_SENS_MODELS)
       if (r > row$reps_bayes) models <- setdiff(models, BAYES_MODELS)
       log_msg(sprintf("scenario %d (%s: n=%d, p=%d, events=%.0f%%, %s) rep %d",
                       row$id, row$block, row$n, row$p, 100 * row$event_frac, row$dgm, r))

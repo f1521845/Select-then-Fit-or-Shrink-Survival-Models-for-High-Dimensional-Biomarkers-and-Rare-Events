@@ -11,7 +11,7 @@ Analysis code for a preregistered neutral comparison study: a simulation study (
 | Version | Date | Changes |
 | --- | --- | --- |
 | `survival_models` | 26 November 2026 | Version registered on OSF |
-| v1.1 | 27 November 2026 | Adds the registered sensitivity analysis for select-then-fit with k = 5 and k = 20 selected predictors (`S8k5_select_fit`, `S8k20_select_fit`; Blocks B and C, all replications). They reuse the S7 XGBoost fit and run after all registered models, so results for the registered models are unchanged. They are excluded from the practitioner guide. Adds `renv.lock` |
+| v1.1 | 27 November 2026 | Adds the registered sensitivity analysis for select-then-fit with k = 5 and k = 20 selected predictors (`S8k5_select_fit`, `S8k20_select_fit`; Blocks B and C, all replications). They reuse the S7 XGBoost fit and run after all registered models, so results for the registered models are unchanged. They are excluded from the practitioner guide. Fixes the first-use loading of the compiled Stan model (`get_stan_model`), which made the first Bayesian fit after compilation fail, and compiles the model once in the cluster calibrate step. Adds `renv.lock` |
 
 ## Paper workflow
 
