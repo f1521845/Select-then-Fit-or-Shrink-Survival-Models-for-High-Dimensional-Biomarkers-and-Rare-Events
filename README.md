@@ -3,8 +3,15 @@
 Analysis code for a preregistered neutral comparison study: a simulation study (83 scenarios), five real-data applications and a practitioner guide.
 
 - **Author:** Raghad Alhuthil
-- **Preregistration:** Open Science Framework (link to be added)
-- **Status:** code frozen at registration, before the main simulation. The release tagged `survival_models` is the version registered on OSF. Any later change will be listed in the deviations table of the paper.
+- **Preregistration:** Open Science Framework, doi:10.17605/OSF.IO/CDP2T
+- **Status:** code frozen at registration, before the main simulation. The release tagged `survival_models` (doi:10.5281/zenodo.24546695) is the version registered on OSF. Any later change is listed under "Version history" below and in the deviations table of the paper.
+
+## Version history
+
+| Version | Date | Changes |
+| --- | --- | --- |
+| `survival_models` | 26 November 2026 | Version registered on OSF |
+| v1.1 | 27 November 2026 | Adds the registered sensitivity analysis for select-then-fit with k = 5 and k = 20 selected predictors (`S8k5_select_fit`, `S8k20_select_fit`; Blocks B and C, all replications). They reuse the S7 XGBoost fit and run after all registered models, so results for the registered models are unchanged. They are excluded from the practitioner guide. Adds `renv.lock` |
 
 ## Paper workflow
 
