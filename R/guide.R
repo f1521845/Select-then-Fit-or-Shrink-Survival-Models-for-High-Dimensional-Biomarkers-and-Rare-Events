@@ -18,16 +18,19 @@ MODEL_LABELS <- c(
   S4_lasso_enet = "Lasso/EN Cox", S5_bayes_horseshoe = "Bayesian Cox (horseshoe)",
   S6_rsf = "RSF", S7_xgb = "XGBoost-Cox", S8_select_fit = "Select-then-fit",
   S8b_select_bayes = "Select-then-fit (Bayes)", S8leak_select_fit = "Select-then-fit (leak)",
-  S9_bart = "BART")
+  S9_bart = "BART", S8k5_select_fit = "Select-then-fit (k = 5)",
+  S8k20_select_fit = "Select-then-fit (k = 20)")
 
 MODEL_COLOURS <- c(
   "Cox" = "#7F7F7F", "Ridge Cox" = "#9ECAE1", "Bayesian Cox (normal)" = "#3182BD",
   "Lasso/EN Cox" = "#FDAE6B", "Bayesian Cox (horseshoe)" = "#E6550D", "RSF" = "#74C476",
   "XGBoost-Cox" = "#31A354", "Select-then-fit" = "#BCBDDC", "Select-then-fit (Bayes)" = "#756BB1",
-  "Select-then-fit (leak)" = "#D9D9D9", "BART" = "#E7BA52")
+  "Select-then-fit (leak)" = "#D9D9D9", "BART" = "#E7BA52",
+  "Select-then-fit (k = 5)" = "#DADAEB", "Select-then-fit (k = 20)" = "#9E9AC8")
 
-# Models eligible for recommendation (the leak variant is illustrative only)
-ELIGIBLE <- setdiff(names(MODEL_LABELS), "S8leak_select_fit")
+# Models eligible for recommendation: the leak variant (illustrative) and the
+# k = 5 / k = 20 sensitivity variants are excluded
+ELIGIBLE <- setdiff(names(MODEL_LABELS), c("S8leak_select_fit", "S8k5_select_fit", "S8k20_select_fit"))
 
 # Per-scenario: best model and the set within 2 x MCSE (paired), for one metric.
 best_sets <- function(M, metric = "mse_S", t_index = 2, lower_better = TRUE) {

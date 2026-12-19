@@ -9,6 +9,11 @@ ALL_MODELS <- c("S1_cox", "S2_ridge", "S3_bayes_normal", "S4_lasso_enet",
 PRIOR_VARIANTS <- c("S3v_fixed1", "S3v_scaled", "S3v_hyper2.5", "S5v_p0_1", "S5v_p0_5", "S5v_p0_50")
 # "Bayesian arms": run for the first `reps_bayes` replications only (protocol)
 BAYES_MODELS <- c("S3_bayes_normal", "S5_bayes_horseshoe", "S8b_select_bayes", "S9_bart", PRIOR_VARIANTS)
+# Registered sensitivity analysis: select-then-fit keeping the top 5 or top 20
+# SHAP-ranked predictors instead of 10. Run in Blocks B and C (the H6
+# scenarios), all replications; they reuse the S7 XGBoost fit.
+K_SENS_MODELS <- c("S8k5_select_fit", "S8k20_select_fit")
+K_SENS_BLOCKS <- c("B", "C")
 
 #' Run one replication of one scenario.
 #' @param sc calibrated scenario (see calibrate())
@@ -46,6 +51,8 @@ run_rep <- function(sc, rep, models = ALL_MODELS, stan_args = list(),
     S8_select_fit = function() fit_select_then_fit(tr$X, tr$time, tr$status, fits$S7_xgb),
     S8b_select_bayes = function() do.call(fit_select_then_fit, c(list(tr$X, tr$time, tr$status, fits$S7_xgb, second = "bayes"), stan_args)),
     S8leak_select_fit = function() fit_select_leak(tr$X, tr$time, tr$status, fits$S7_xgb, loc$X, loc$time, loc$status),
+    S8k5_select_fit  = function() fit_select_then_fit(tr$X, tr$time, tr$status, fits$S7_xgb, k = 5),
+    S8k20_select_fit = function() fit_select_then_fit(tr$X, tr$time, tr$status, fits$S7_xgb, k = 20),
     S9_bart = function() do.call(fit_bart, c(list(tr$X, tr$time, tr$status), bart_args)),
     # prior-sensitivity variants (Block D, H5)
     S3v_fixed1 = function() do.call(fit_bayes_cox, c(list(tr$X, tr$time, tr$status, prior = "normal", sigma = 1, hier = FALSE), stan_args)),
@@ -57,7 +64,7 @@ run_rep <- function(sc, rep, models = ALL_MODELS, stan_args = list(),
   )
   # S8 variants need S7 first
   if (any(grepl("^S8", models)) && !"S7_xgb" %in% models) models <- c(models, "S7_xgb")
-  models <- intersect(c(ALL_MODELS, PRIOR_VARIANTS), models)
+  models <- intersect(c(ALL_MODELS, K_SENS_MODELS, PRIOR_VARIANTS), models)
 
   for (m in models) {
     t0 <- proc.time()[["elapsed"]]
